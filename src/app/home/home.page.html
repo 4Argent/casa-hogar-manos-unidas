@@ -1,20 +1,316 @@
 <ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
+  <ion-toolbar color="primary">
+    <ion-title>Casa Hogar "Manos Unidas"</ion-title>
+    <ion-buttons slot="end" *ngIf="vistaActual !== 'login' && vistaActual !== 'registro'">
+      <ion-button (click)="cambiarVista('login')">
+        Salir 🚪
+      </ion-button>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content [fullscreen]="true" class="ion-padding" style="--background: #121212; color: #e0e0e0;">
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+  <!-- ==================== LOGIN ==================== -->
+  <div *ngIf="vistaActual === 'login'" class="contenedor-app" style="padding-top: 10%;">
+    <div class="contenedor-login">
+      <div style="text-align: center; margin-bottom: 30px;">
+        <h2 style="color: white; font-weight: bold;">Iniciar Sesión</h2>
+        <p style="color: #a3a3a3;">Acceso a la plataforma de donantes</p>
+      </div>
+
+      <ion-item fill="solid" style="--background: #1e1e1e; margin-bottom: 15px; border-radius: 8px;">
+        <ion-input label="Nombre de Usuario" label-placement="floating" value="carlos_admin"></ion-input>
+      </ion-item>
+
+      <ion-item fill="solid" style="--background: #1e1e1e; margin-bottom: 20px; border-radius: 8px;">
+        <ion-input label="Contraseña" label-placement="floating" type="password" value="12345678"></ion-input>
+      </ion-item>
+
+      <ion-button expand="block" color="success" (click)="cambiarVista('catalogo')" style="margin-top: 25px; font-weight: bold;">
+        INGRESAR
+      </ion-button>
+
+      <ion-button expand="block" fill="clear" color="light" (click)="cambiarVista('registro')" style="margin-top: 10px; font-size: 13px;">
+        ¿No tienes cuenta? Regístrate aquí
+      </ion-button>
+    </div>
   </div>
+
+  <!-- ==================== REGISTRO ==================== -->
+  <div *ngIf="vistaActual === 'registro'" class="contenedor-app" style="padding-top: 5%;">
+    <div class="contenedor-login">
+      <div style="margin-bottom: 25px;">
+        <ion-button fill="clear" color="light" (click)="cambiarVista('login')" style="--padding-start: 0;">
+          ⬅️ Volver al Login
+        </ion-button>
+        <h2 style="color: white; font-weight: bold; margin-top: 15px;">Crear Cuenta</h2>
+      </div>
+
+      <ion-item fill="solid" style="--background: #1e1e1e; margin-bottom: 15px; border-radius: 8px;">
+        <ion-input label="Nombre Completo" label-placement="floating" value="Carlos Karl"></ion-input>
+      </ion-item>
+
+      <ion-item fill="solid" style="--background: #1e1e1e; margin-bottom: 15px; border-radius: 8px;">
+        <ion-input label="Correo Electrónico" label-placement="floating" type="email" value="karl@utcv.edu.mx"></ion-input>
+      </ion-item>
+
+      <ion-item fill="solid" style="--background: #1e1e1e; margin-bottom: 15px; border-radius: 8px;">
+        <ion-input label="Contraseña" label-placement="floating" type="password" value="12345678"></ion-input>
+      </ion-item>
+
+      <ion-item fill="solid" style="--background: #1e1e1e; margin-bottom: 20px; border-radius: 8px;">
+        <ion-input label="Confirmar Contraseña" label-placement="floating" type="password" value="12345678"></ion-input>
+      </ion-item>
+
+      <ion-button expand="block" color="success" (click)="cambiarVista('login')" style="font-weight: bold;">
+        REGISTRARME
+      </ion-button>
+    </div>
+  </div>
+
+  <!-- ==================== CATÁLOGO ==================== -->
+  <div *ngIf="vistaActual === 'catalogo'" class="contenedor-app">
+
+    <div style="background: linear-gradient(135deg, #0d9488, #0f766e); padding: 20px; border-radius: 12px; margin-bottom: 20px; text-align: center;">
+      <h3 style="color: white; font-weight: bold; margin: 0;">¡Cambia una Vida Hoy! ✨</h3>
+      <p style="color: #ccfbff; font-size: 13px; margin: 5px 0 0 0;">Apoya una causa activa o apadrina un niño.</p>
+    </div>
+
+    <ion-grid style="margin-bottom: 15px; background: #1a1a1a; border-radius: 8px; padding: 10px;">
+      <ion-row>
+        <ion-col size="3" style="text-align: center; color: #0d9488; font-size: 11px; font-weight: bold;">🎓 Educa</ion-col>
+        <ion-col size="3" style="text-align: center; color: #a3a3a3; font-size: 11px;">🍎 Alim.</ion-col>
+        <ion-col size="3" style="text-align: center; color: #a3a3a3; font-size: 11px;">⚕️ Salud</ion-col>
+        <ion-col size="3" style="text-align: center; color: #a3a3a3; font-size: 11px;">📦 Otros</ion-col>
+      </ion-row>
+    </ion-grid>
+
+    <h4 style="margin: 15px 5px; font-weight: bold; color: #0d9488;">Campañas Disponibles</h4>
+
+    <!-- Grid de cards responsive -->
+    <div class="grid-catalogo">
+
+      <ion-card style="background: #1e1e1e; color: white; border-radius: 12px; margin: 0; border: 1px solid #2d2d2d;">
+        <div style="height: 140px; background-color: #2d2d2d; display: flex; align-items: center; justify-content: center; color: #888;">
+          [Imagen: Apadrinamiento Mateo]
+        </div>
+        <ion-card-header>
+          <ion-card-title style="color: white; font-size: 16px; font-weight: bold;">Apadrinar Estudios (Mateo - 10 años)</ion-card-title>
+          <ion-card-subtitle style="color: #0d9488; font-weight: bold;">$500.00 MXN / Mes</ion-card-subtitle>
+        </ion-card-header>
+        <ion-card-content style="color: #a3a3a3; font-size: 13px;">
+          Cubre los materiales escolares, asesorías y uniformes para asegurar su continuidad académica.
+        </ion-card-content>
+        <div class="ion-padding" style="border-top: 1px solid #2d2d2d; display: flex; justify-content: space-between; align-items: center;">
+          <span style="font-size: 13px; color: #aaa;">Meses: <strong>1</strong></span>
+          <ion-button color="success" size="small" (click)="cambiarVista('carrito')">Apoyar</ion-button>
+        </div>
+      </ion-card>
+
+      <ion-card style="background: #1e1e1e; color: white; border-radius: 12px; margin: 0; border: 1px solid #2d2d2d;">
+        <div style="height: 140px; background-color: #2d2d2d; display: flex; align-items: center; justify-content: center; color: #888;">
+          [Imagen: Kit Escolar]
+        </div>
+        <ion-card-header>
+          <ion-card-title style="color: white; font-size: 16px; font-weight: bold;">Kit Escolar Completo</ion-card-title>
+          <ion-card-subtitle style="color: #0d9488; font-weight: bold;">$250.00 MXN / Unidad</ion-card-subtitle>
+        </ion-card-header>
+        <ion-card-content style="color: #a3a3a3; font-size: 13px;">
+          Incluye cuadernos, lápices, colores, calculadora y juego de geometría para el regreso a clases.
+        </ion-card-content>
+        <div class="ion-padding" style="border-top: 1px solid #2d2d2d; display: flex; justify-content: space-between; align-items: center;">
+          <span style="font-size: 13px; color: #aaa;">Unidades: <strong>2</strong></span>
+          <ion-button color="success" size="small" (click)="cambiarVista('carrito')">Apoyar</ion-button>
+        </div>
+      </ion-card>
+
+    </div>
+  </div>
+
+  <!-- ==================== APORTAR ==================== -->
+  <div *ngIf="vistaActual === 'aportar'" class="contenedor-app">
+    <h3 style="color: white; font-weight: bold; margin-bottom: 5px;">Aportar</h3>
+    <p style="color: #a3a3a3; font-size: 13px; margin-bottom: 20px;">Elige cómo quieres ayudar a la Casa Hogar.</p>
+
+    <div class="grid-aportar">
+
+      <ion-card style="background: #1e1e1e; color: white; border-radius: 12px; margin: 0; border: 1px solid #2d2d2d;">
+        <ion-card-header>
+          <ion-card-title style="color: white; font-size: 16px; font-weight: bold;">🎓 Apadrinamientos</ion-card-title>
+        </ion-card-header>
+        <ion-card-content style="color: #a3a3a3; font-size: 13px;">
+          Apoya los estudios, alimentación y cuidado de un niño de forma mensual.
+        </ion-card-content>
+        <div class="ion-padding" style="border-top: 1px solid #2d2d2d;">
+          <ion-button expand="block" color="success" (click)="cambiarVista('catalogo')">Ver Catálogo</ion-button>
+        </div>
+      </ion-card>
+
+      <ion-card style="background: #1e1e1e; color: white; border-radius: 12px; margin: 0; border: 1px solid #2d2d2d;">
+        <ion-card-header>
+          <ion-card-title style="color: white; font-size: 16px; font-weight: bold;">📦 Donación Única</ion-card-title>
+        </ion-card-header>
+        <ion-card-content style="color: #a3a3a3; font-size: 13px;">
+          Haz una aportación de un solo pago para materiales, salud o necesidades urgentes.
+        </ion-card-content>
+        <div class="ion-padding" style="border-top: 1px solid #2d2d2d;">
+          <ion-button expand="block" color="success" (click)="cambiarVista('catalogo')">Ver Catálogo</ion-button>
+        </div>
+      </ion-card>
+
+    </div>
+
+    <div style="background-color: #1a1a1a; padding: 15px; border-radius: 8px; margin-top: 20px; border: 1px dashed #3d3d3d; text-align: center;">
+      <span style="color: #0d9488; font-weight: bold;">💚 Gracias por hacer la diferencia</span>
+    </div>
+  </div>
+
+  <!-- ==================== PERFIL ==================== -->
+  <div *ngIf="vistaActual === 'perfil'" class="contenedor-app">
+    <div class="contenedor-pago">
+      <h3 style="color: white; font-weight: bold; margin-bottom: 20px;">Mi Perfil</h3>
+
+      <div style="text-align: center; margin-bottom: 25px;">
+        <div style="width: 80px; height: 80px; border-radius: 50%; background: #2d2d2d; margin: 0 auto 10px auto; display: flex; align-items: center; justify-content: center; font-size: 32px;">
+          👤
+        </div>
+        <h2 style="color: white; font-weight: bold; margin: 5px 0 0 0;">Carlos Karl</h2>
+        <p style="color: #a3a3a3; font-size: 13px; margin: 0;">karl@utcv.edu.mx</p>
+      </div>
+
+      <ion-list lines="none" style="background: transparent;">
+        <ion-item style="--background: #1e1e1e; margin-bottom: 10px; border-radius: 8px; border: 1px solid #2d2d2d;">
+          <ion-label style="color: white;">
+            <h2 style="font-weight: bold; color: white;">Usuario</h2>
+            <p style="color: #a3a3a3;">carlos_admin</p>
+          </ion-label>
+        </ion-item>
+
+        <ion-item style="--background: #1e1e1e; margin-bottom: 10px; border-radius: 8px; border: 1px solid #2d2d2d;">
+          <ion-label style="color: white;">
+            <h2 style="font-weight: bold; color: white;">Aportaciones Totales</h2>
+            <p style="color: #a3a3a3;">$1,000.00 MXN</p>
+          </ion-label>
+        </ion-item>
+
+        <ion-item style="--background: #1e1e1e; margin-bottom: 10px; border-radius: 8px; border: 1px solid #2d2d2d;">
+          <ion-label style="color: white;">
+            <h2 style="font-weight: bold; color: white;">Niño Apadrinado</h2>
+            <p style="color: #a3a3a3;">Mateo (10 años)</p>
+          </ion-label>
+        </ion-item>
+      </ion-list>
+
+      <ion-button expand="block" color="danger" fill="outline" (click)="cambiarVista('login')" style="margin-top: 25px; font-weight: bold;">
+        Cerrar Sesión
+      </ion-button>
+    </div>
+  </div>
+
+  <!-- ==================== CARRITO ==================== -->
+  <div *ngIf="vistaActual === 'carrito'" class="contenedor-app">
+    <div class="contenedor-pago">
+      <h3 style="color: white; font-weight: bold; margin-bottom: 20px;">Mi Carrito de Apoyo</h3>
+
+      <ion-list lines="none" style="background: transparent;">
+        <ion-item style="--background: #1e1e1e; margin-bottom: 10px; border-radius: 8px; border: 1px solid #2d2d2d;">
+          <ion-label style="color: white;">
+            <h2 style="font-weight: bold; color: white;">Apadrinar a Mateo</h2>
+            <p style="color: #a3a3a3;">Cantidad: 1 mes</p>
+          </ion-label>
+          <span slot="end" style="color: #0d9488; font-weight: bold;">$500.00</span>
+        </ion-item>
+
+        <ion-item style="--background: #1e1e1e; margin-bottom: 10px; border-radius: 8px; border: 1px solid #2d2d2d;">
+          <ion-label style="color: white;">
+            <h2 style="font-weight: bold; color: white;">Kit Útiles Escolares</h2>
+            <p style="color: #a3a3a3;">Cantidad: 2 unidades</p>
+          </ion-label>
+          <span slot="end" style="color: #0d9488; font-weight: bold;">$500.00</span>
+        </ion-item>
+      </ion-list>
+
+      <div style="background-color: #1a1a1a; padding: 15px; border-radius: 8px; margin-top: 25px; border: 1px dashed #3d3d3d;">
+        <span style="font-size: 15px; font-weight: bold; color: white;">Total de Aportación:</span>
+        <span style="float: right; font-weight: bold; color: #0d9488; font-size: 17px;">$1,000.00 MXN</span>
+      </div>
+
+      <ion-button expand="block" color="success" (click)="cambiarVista('pago')" style="margin-top: 30px; font-weight: bold;">
+        PROCEDER AL PAGO
+      </ion-button>
+      <ion-button expand="block" fill="clear" color="danger" (click)="cambiarVista('catalogo')" style="margin-top: 10px;">
+        Vaciar Carrito
+      </ion-button>
+    </div>
+  </div>
+
+  <!-- ==================== PAGO ==================== -->
+  <div *ngIf="vistaActual === 'pago'" class="contenedor-app">
+    <div class="contenedor-pago">
+      <div style="margin-bottom: 25px;">
+        <ion-button fill="clear" color="light" (click)="cambiarVista('carrito')" style="--padding-start: 0;">
+          ⬅️ Modificar Aporte
+        </ion-button>
+        <h3 style="color: white; font-weight: bold; margin-top: 15px;">Método de Pago</h3>
+        <p style="color: #a3a3a3; font-size: 12px;">Se aceptan tarjetas de crédito y débito (Visa, Mastercard, Amex)</p>
+      </div>
+
+      <ion-item fill="solid" style="--background: #1e1e1e; margin-bottom: 15px; border-radius: 8px;">
+        <ion-input label="Nombre del Titular" label-placement="floating" value="Carlos Karl"></ion-input>
+      </ion-item>
+
+      <ion-item fill="solid" style="--background: #1e1e1e; margin-bottom: 15px; border-radius: 8px;">
+        <ion-input label="Número de Tarjeta" label-placement="floating" value="4152 3134 5678 4321"></ion-input>
+      </ion-item>
+
+      <ion-row>
+        <ion-col size="6" style="padding-left: 0;">
+          <ion-item fill="solid" style="--background: #1e1e1e; border-radius: 8px;">
+            <ion-input label="Expiración (MM/AA)" label-placement="floating" value="12/29"></ion-input>
+          </ion-item>
+        </ion-col>
+        <ion-col size="6" style="padding-right: 0;">
+          <ion-item fill="solid" style="--background: #1e1e1e; border-radius: 8px;">
+            <ion-input label="CVV" label-placement="floating" type="password" value="***"></ion-input>
+          </ion-item>
+        </ion-col>
+      </ion-row>
+
+      <div style="margin-top: 30px;">
+        <ion-button expand="block" color="success" (click)="confirmarPago()" style="font-weight: bold;">
+          CONFIRMAR TRANSACCIÓN ($1,000.00)
+        </ion-button>
+      </div>
+    </div>
+  </div>
+
+  <div style="height: 60px;"></div>
 </ion-content>
+
+<ion-footer *ngIf="vistaActual !== 'login' && vistaActual !== 'registro'">
+  <ion-toolbar color="dark">
+    <div style="display: flex; justify-content: space-around; width: 100%; background: #1a1a1a; padding: 5px 0; max-width: inherit; margin: 0 auto;">
+      <ion-button fill="clear" [color]="vistaActual === 'catalogo' ? 'success' : 'medium'" (click)="cambiarVista('catalogo')" style="font-size: 11px;">
+        <div style="display: flex; flex-direction: column; align-items: center;">
+          <span>🏠 Inicio</span>
+        </div>
+      </ion-button>
+      <ion-button fill="clear" [color]="vistaActual === 'aportar' ? 'success' : 'medium'" (click)="cambiarVista('aportar')" style="font-size: 11px;">
+        <div style="display: flex; flex-direction: column; align-items: center;">
+          <span>❤️ Aportar</span>
+        </div>
+      </ion-button>
+      <ion-button fill="clear" [color]="vistaActual === 'carrito' ? 'success' : 'medium'" (click)="cambiarVista('carrito')" style="font-size: 11px;">
+        <div style="display: flex; flex-direction: column; align-items: center;">
+          <span>🛒 Carrito</span>
+        </div>
+      </ion-button>
+      <ion-button fill="clear" [color]="vistaActual === 'perfil' ? 'success' : 'medium'" (click)="cambiarVista('perfil')" style="font-size: 11px;">
+        <div style="display: flex; flex-direction: column; align-items: center;">
+          <span>👤 Perfil</span>
+        </div>
+      </ion-button>
+    </div>
+  </ion-toolbar>
+</ion-footer>
