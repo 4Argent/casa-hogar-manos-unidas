@@ -1,12 +1,228 @@
+// =============================================
+// BASE - Aplica a todos los tamaños
+// =============================================
+
 ion-content {
   --background: #121212;
 }
 
+// =============================================
+// AUTH — Login, Registro, Recuperar
+// =============================================
+
+.auth-wrap {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  box-sizing: border-box;
+}
+
+.auth-header {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.auth-logo {
+  font-size: 48px;
+  margin-bottom: 10px;
+}
+
+.auth-title {
+  color: white;
+  font-size: 26px;
+  font-weight: 700;
+  margin: 0 0 4px 0;
+}
+
+.auth-subtitle {
+  color: #6b7280;
+  font-size: 14px;
+  margin: 0;
+}
+
+// Grupos de input
+.input-group {
+  margin-bottom: 18px;
+}
+
+.input-label {
+  display: block;
+  color: #9ca3af;
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 7px;
+  letter-spacing: 0.3px;
+}
+
+.input-wrapper {
+  display: flex;
+  align-items: center;
+  background: #1e1e1e;
+  border: 1px solid #2d2d2d;
+  border-radius: 10px;
+  padding: 0 12px;
+  transition: border-color 0.2s;
+
+  &:focus-within {
+    border-color: #0d9488;
+  }
+}
+
+.input-icon {
+  font-size: 16px;
+  margin-right: 10px;
+  flex-shrink: 0;
+}
+
+.custom-input {
+  --color: #e0e0e0;
+  --placeholder-color: #4b5563;
+  --background: transparent;
+  --padding-start: 0;
+  --padding-end: 0;
+  flex: 1;
+  font-size: 15px;
+}
+
+.eye-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  font-size: 16px;
+  color: #6b7280;
+  flex-shrink: 0;
+}
+
+// Links
+.link-text {
+  color: #0d9488;
+  font-size: 13px;
+  cursor: pointer;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+// Botón principal
+.btn-primary {
+  margin-top: 4px;
+  --border-radius: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  height: 48px;
+}
+
+// Separador OR
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 24px 0;
+}
+
+.divider-line {
+  flex: 1;
+  height: 1px;
+  background: #2d2d2d;
+}
+
+.divider-text {
+  color: #6b7280;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+// Botón Google
+.btn-google {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #1e1e1e;
+  border: 1px solid #2d2d2d;
+  border-radius: 10px;
+  padding: 12px 16px;
+  color: #e0e0e0;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+  box-sizing: border-box;
+
+  &:hover {
+    background: #2a2a2a;
+    border-color: #3d3d3d;
+  }
+}
+
+// Footer de auth
+.auth-footer-text {
+  text-align: center;
+  color: #6b7280;
+  font-size: 13px;
+  margin-top: 24px;
+  margin-bottom: 0;
+}
+
+// Checkbox términos
+.checkbox-group {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 24px;
+  margin-top: 4px;
+}
+
+.checkbox-label {
+  color: #9ca3af;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+// Banner éxito recuperación
+.success-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  background: #064e3b;
+  border: 1px solid #065f46;
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 24px;
+}
+
+// Botón volver
+.back-btn {
+  background: none;
+  border: none;
+  color: #6b7280;
+  font-size: 13px;
+  cursor: pointer;
+  padding: 0;
+
+  &:hover {
+    color: #0d9488;
+  }
+}
+
+// =============================================
+// CONTENEDORES RESPONSIVE
+// =============================================
+
 .contenedor-app {
   width: 100%;
-  padding: 0 16px;
+  padding: 16px 16px;
   margin: 0 auto;
   box-sizing: border-box;
+}
+
+.contenedor-login {
+  width: 100%;
 }
 
 .grid-catalogo {
@@ -21,12 +237,19 @@ ion-content {
   gap: 16px;
 }
 
+// =============================================
+// TABLET — 768px+
+// =============================================
 
 @media (min-width: 768px) {
-
   .contenedor-app {
     max-width: 680px;
-    padding: 0 28px;
+    padding: 24px 28px;
+  }
+
+  .contenedor-login {
+    max-width: 420px;
+    margin: 0 auto;
   }
 
   ion-footer ion-toolbar > div {
@@ -39,11 +262,14 @@ ion-content {
   }
 }
 
-@media (min-width: 1024px) {
+// =============================================
+// DESKTOP — 1024px+
+// =============================================
 
+@media (min-width: 1024px) {
   .contenedor-app {
     max-width: 900px;
-    padding: 0 36px;
+    padding: 32px 36px;
   }
 
   ion-footer ion-toolbar > div {
@@ -59,10 +285,6 @@ ion-content {
     grid-template-columns: 1fr 1fr;
     gap: 20px;
   }
-  .contenedor-login {
-    max-width: 420px;
-    margin: 0 auto;
-  }
 
   .contenedor-pago {
     max-width: 560px;
@@ -70,11 +292,14 @@ ion-content {
   }
 }
 
-@media (min-width: 1280px) {
+// =============================================
+// DESKTOP GRANDE — 1280px+
+// =============================================
 
+@media (min-width: 1280px) {
   .contenedor-app {
     max-width: 1100px;
-    padding: 0 48px;
+    padding: 36px 48px;
   }
 
   ion-footer ion-toolbar > div {
@@ -91,8 +316,11 @@ ion-content {
   }
 }
 
-@media (min-width: 1600px) {
+// =============================================
+// ULTRA WIDE — 1600px+
+// =============================================
 
+@media (min-width: 1600px) {
   .contenedor-app {
     max-width: 1400px;
   }
